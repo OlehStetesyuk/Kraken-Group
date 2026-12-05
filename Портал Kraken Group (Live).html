@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kraken Group • LEGAL & TACTICAL SECURITY</title>
+
+    <!-- Шрифти Inter та JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgMain: '#090D16',
+                        bgCard: '#0F1624',
+                        bgElevated: '#162A47',
+                        silver: '#E2E8F0',
+                        silverMuted: '#94A3B8',
+                        blueAccent: '#3B82F6',
+                        indigoAccent: '#6366F1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090D16;
+            color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-image:
+                radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 88% 15%, rgba(148, 163, 184, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+
+        /* Круглий контейнер логотипа Kraken Group (обрізає 16:9 поля) */
+        .logo-circle {
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1.5px solid rgba(148, 163, 184, 0.45);
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.22);
+            background-color: #090D16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.15);
+            display: block;
+        }
+
+        /* Тактична попереджувальна смуга */
+        .tactical-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(59, 130, 246, 0.09),
+                rgba(59, 130, 246, 0.09) 8px,
+                rgba(9, 13, 22, 0.94) 8px,
+                rgba(9, 13, 22, 0.94) 16px
+            );
+            border-top: 1px solid rgba(148, 163, 184, 0.22);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.42);
+        }
+
+        /* Скляні картки */
+        .glass-card {
+            background: rgba(15, 22, 36, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        /* Картка привітання */
+        .welcome-card {
+            background: linear-gradient(135deg, rgba(22, 42, 71, 0.94) 0%, rgba(12, 18, 30, 0.98) 65%, rgba(18, 30, 52, 0.96) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.32);
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3B82F6, #94A3B8, #3B82F6);
+        }
+
+        /* Картка цифрового посвідчення */
+        .id-card {
+            background: linear-gradient(145deg, #162A47 0%, #0D1424 52%, #13223A 100%);
+            border: 1px solid rgba(148, 163, 184, 0.30);
+            position: relative;
+            overflow: hidden;
+        }
+        .id-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                115deg,
+                transparent 40%,
+                rgba(226, 232, 240, 0.03) 48%,
+                rgba(59, 130, 246, 0.07) 50%,
+                transparent 55%
+            );
+            pointer-events: none;
+        }
+
+        /* Активна вкладка навігації */
+        .tab-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            color: #ffffff;
+            background: rgba(59, 130, 246, 0.10);
+        }
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 8px;
+            right: 8px;
+            height: 2px;
+            background: linear-gradient(90deg, #3B82F6, #E2E8F0);
+            border-radius: 2px 2px 0 0;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.7);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blueAccent/30 selection:text-white">
+
+    <!-- ==================== ЕКРАН ЗАВАНТАЖЕННЯ ==================== -->
+    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-bgMain">
+        <div class="w-14 h-14 rounded-full border-2 border-blueAccent/25 border-t-blueAccent animate-spin mb-4"></div>
+        <p class="text-xs font-mono tracking-widest text-silverMuted uppercase">Підключення до ЄІС Kraken Group...</p>
+    </div>
+
+    <!-- ==================== ЕКРАН ВХОДУ / РЕЄСТРАЦІЇ ПРОФІЛЮ ==================== -->
+    <div id="auth-screen" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-bgMain/95 backdrop-blur-md overflow-y-auto">
+        <div class="w-full max-w-md glass-card rounded-2xl p-6 sm:p-7 shadow-2xl border border-blueAccent/35 animate-fade my-auto">
+            <div class="flex flex-col items-center text-center mb-5">
+                <div class="w-20 h-20 logo-circle mb-3 emblem-slot"></div>
+                <h1 class="text-2xl font-extrabold tracking-wider text-silver uppercase family-name-text">Kraken Group</h1>
+                <p class="text-[11px] text-blue-300/90 font-mono tracking-widest uppercase mt-1 subtitle-text">LEGAL & TACTICAL SECURITY • ЄІС Службовий портал</p>
+                <p class="text-[11px] text-slate-400 mt-2">Авторизація співробітника в системі</p>
+            </div>
+
+            <form id="auth-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Ігровий нікнейм</label>
+                    <input type="text" id="auth-nick" required placeholder="Oleg Kraken"
+                        class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent focus:ring-1 focus:ring-blueAccent transition">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Звання</label>
+                        <select id="auth-rank" class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                            <option value="Директор">Директор</option>
+                            <option value="Заступник">Заступник</option>
+                            <option value="Командир">Командир</option>
+                            <option value="Оперативник" selected>Оперативник</option>
+                            <option value="Юрист">Юрист</option>
+                            <option value="Стажер">Стажер</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Підрозділ</label>
+                        <select id="auth-division" class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                            <option value="Керівництво">Керівництво</option>
+                            <option value="Tactical Security" selected>Tactical Security</option>
+                            <option value="Legal Division">Legal Division</option>
+                            <option value="Академія">Академія</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Жетон / ID</label>
+                        <input type="text" id="auth-badge" required placeholder="13567"
+                            class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent transition">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Роль доступу</label>
+                        <select id="auth-role" class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                            <option value="Admin">Керівник (Admin)</option>
+                            <option value="Member">Співробітник (Member)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="auth-submit-btn"
+                    class="w-full py-3 mt-1 rounded-xl bg-gradient-to-r from-blueAccent to-indigoAccent hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-blueAccent/25 transition active:scale-[0.98]">
+                    Увійти у службовий кабінет
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ОСНОВНИЙ ІНТЕРФЕЙС ПОРТАЛУ ==================== -->
+    <div id="portal-app" class="hidden min-h-screen flex flex-col">
+
+        <!-- ВЕРХНЯ ШАПКА ТА НАВІГАЦІЯ -->
+        <header class="sticky top-0 z-30 bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800/80">
+            <div class="max-w-2xl mx-auto px-4 pt-3.5">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 logo-circle shrink-0 emblem-slot"></div>
+                        <div class="min-w-0">
+                            <h1 class="text-lg font-extrabold tracking-wider text-silver leading-tight uppercase truncate family-name-text">Kraken Group</h1>
+                            <p class="text-[11px] text-silverMuted font-medium truncate subtitle-text">LEGAL & TACTICAL SECURITY • ЄІС Службовий портал</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-[11px] font-mono text-emerald-400 font-semibold">LIVE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Вкладки навігації -->
+                <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar -mx-1 px-1" aria-label="Навігація">
+                    <button onclick="switchTab('home')" data-tab="home" class="tab-btn active flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        Головна
+                    </button>
+                    <button onclick="switchTab('reports')" data-tab="reports" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        Звіти
+                        <span id="nav-pending-badge" class="hidden px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-blueAccent/20 text-blue-300">0</span>
+                    </button>
+                    <button onclick="switchTab('roster')" data-tab="roster" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Склад
+                    </button>
+                    <button onclick="switchTab('charter')" data-tab="charter" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        Статут
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Тактична попереджувальна смуга -->
+            <div class="tactical-stripe py-1.5">
+                <div class="max-w-2xl mx-auto px-4 flex items-center justify-between gap-2">
+                    <span class="text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.16em] text-blue-200 uppercase truncate">
+                        ДЛЯ СЛУЖБОВОГО КОРИСТУВАННЯ • <span class="family-name-text">Kraken Group</span>
+                    </span>
+                    <span class="text-[10px] font-mono text-slate-400 hidden sm:inline shrink-0">SYNC: REALTIME</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ОСНОВНИЙ КОНТЕНТ -->
+        <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-5 pb-12">
+
+            <!-- Панель статусу: годинник, номер документа, підрозділ, налаштування, вихід -->
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+                <div id="live-clock" class="px-3 py-2 rounded-xl bg-bgCard border border-slate-700/70 font-mono text-sm font-bold text-silver tracking-wider">
+                    00:00:00
+                </div>
+                <div class="px-3 py-2 rounded-xl bg-bgCard border border-slate-700/70 font-mono text-xs text-slate-300">
+                    № документа: <span id="topbar-badge" class="text-blue-300 font-semibold">KG-13567</span>
+                </div>
+                <span id="topbar-division-pill" class="px-3 py-2 rounded-xl bg-bgElevated/80 border border-blueAccent/35 text-xs font-semibold text-blue-200">
+                    Tactical Security
+                </span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button onclick="openSettingsModal()" class="px-3 py-2 rounded-xl bg-blueAccent/15 hover:bg-blueAccent/25 border border-blueAccent/40 text-blue-300 text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Налаштування
+                    </button>
+                    <button onclick="openAuthSwitch()" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 text-xs font-semibold transition active:scale-95">
+                        Вийти
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== ВКЛАДКА 1: ГОЛОВНА ==================== -->
+            <section id="tab-home" class="tab-content space-y-4 animate-fade">
+                <div>
+                    <p class="text-[11px] font-mono tracking-widest text-slate-500 uppercase">KRAKEN GROUP / ЄІС / СЛУЖБОВИЙ КАБІНЕТ</p>
+                    <h2 class="text-2xl font-extrabold text-white mt-0.5">Службовий кабінет</h2>
+                </div>
+
+                <!-- Картка привітання -->
+                <div class="welcome-card rounded-2xl p-5 shadow-xl">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 logo-circle shrink-0 mt-0.5 emblem-slot"></div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-mono font-semibold tracking-widest text-blue-300 uppercase">
+                                <span class="family-name-text">Kraken Group</span> • СЛУЖБОВИЙ КАБІНЕТ
+                            </p>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1 leading-snug">
+                                Доброго дня,<br>
+                                <span id="welcome-user-name" class="text-silver">Oleg Kraken</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                                <span id="welcome-rank" class="text-slate-200 font-medium">Директор</span> •
+                                <span id="welcome-division">Керівництво</span> •
+                                <span id="live-date" class="capitalize">субота, 5 грудня</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Цифрове посвідчення учасника -->
+                <div class="id-card rounded-2xl p-5 shadow-2xl">
+                    <div class="flex items-center justify-between gap-3 pb-4 border-b border-slate-700/50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 logo-circle shrink-0 emblem-slot"></div>
+                            <div>
+                                <h4 class="text-sm font-extrabold tracking-wider text-white uppercase family-name-text">
+                                    Kraken Group
+                                </h4>
+                                <p class="text-[11px] font-mono tracking-[0.16em] text-blue-300 uppercase mt-0.5">
+                                    СЛУЖБОВЕ ПОСВІДЧЕННЯ
+                                </p>
+                            </div>
+                        </div>
+                        <span id="idcard-role-pill" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase bg-blueAccent/15 border border-blueAccent/35 text-blue-200">
+                            ADMIN
+                        </span>
+                    </div>
+
+                    <div class="pt-4">
+                        <div id="idcard-user-name" class="text-2xl font-extrabold text-white tracking-tight mb-4">
+                            Oleg Kraken
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-y-3.5 gap-x-4 text-sm">
+                            <div>
+                                <p class="text-[10px] font-mono tracking-widest text-slate-400 uppercase">ЗВАННЯ</p>
+                                <p id="idcard-rank" class="font-semibold text-slate-200 mt-0.5">Директор</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-mono tracking-widest text-slate-400 uppercase">ПІДРОЗДІЛ</p>
+                                <p id="idcard-division" class="font-semibold text-slate-200 mt-0.5">Керівництво</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-mono tracking-widest text-slate-400 uppercase">ЖЕТОН</p>
+                                <p id="idcard-badge" class="font-mono font-bold text-blue-300 mt-0.5">#13567</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-mono tracking-widest text-slate-400 uppercase">СТАТУС</p>
+                                <div class="flex items-center justify-between gap-2 mt-0.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span id="idcard-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                                        <span id="idcard-status-text" class="font-semibold text-emerald-400 text-xs sm:text-sm">Активний</span>
+                                    </div>
+                                    <button onclick="toggleMyStatus()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-bgElevated border border-slate-600/70 text-[11px] font-semibold text-slate-200 transition active:scale-95">
+                                        Змінити
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Живі лічильники -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="glass-card rounded-2xl p-3.5 text-center">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-slate-400">У складі</p>
+                        <p id="stat-total-members" class="text-2xl font-extrabold font-mono text-white mt-1">0</p>
+                        <p class="text-[10px] text-blue-400 mt-0.5">Співробітників</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 text-center">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-slate-400">На службі</p>
+                        <p id="stat-active-members" class="text-2xl font-extrabold font-mono text-emerald-400 mt-1">0</p>
+                        <p class="text-[10px] text-emerald-400/80 mt-0.5">Активні</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 text-center">
+                        <p class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Звітів</p>
+                        <p id="stat-total-reports" class="text-2xl font-extrabold font-mono text-blue-300 mt-1">0</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Подано</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ВКЛАДКА 2: ЗВІТИ ==================== -->
+            <section id="tab-reports" class="tab-content hidden space-y-5 animate-fade">
+                <div>
+                    <p class="text-[11px] font-mono tracking-widest text-slate-500 uppercase">KRAKEN GROUP / ДОКУМЕНТООБІГ / ЗВІТИ</p>
+                    <h2 class="text-2xl font-extrabold text-white mt-0.5">Подача та розгляд звітів</h2>
+                </div>
+
+                <!-- Форма подачі звіту -->
+                <form id="report-form" class="glass-card rounded-2xl p-5 space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Тип звіту</label>
+                            <select id="report-type" class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                                <option value="Контракт">Контракт</option>
+                                <option value="Охорона">Охорона</option>
+                                <option value="Операція">Операція</option>
+                                <option value="Юридичний супровід">Юридичний супровід</option>
+                                <option value="Підвищення">Підвищення</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Заголовок</label>
+                            <input type="text" id="report-title" required placeholder="Наприклад: Супровід клієнта"
+                                class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Опис виконаної роботи</label>
+                        <textarea id="report-desc" rows="3" required placeholder="Деталі операції, охорони або юридичного супроводу..."
+                            class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent transition resize-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Посилання на докази (Imgur / Discord)</label>
+                        <input type="url" id="report-proof" placeholder="https://imgur.com/a/..."
+                            class="w-full bg-bgMain border border-slate-700/80 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent transition">
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span id="webhook-status-badge" class="text-[11px] font-mono text-slate-400">
+                            Discord Webhook: не підключено
+                        </span>
+                        <button type="submit" id="report-submit-btn"
+                            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blueAccent to-indigoAccent hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-blueAccent/25 transition active:scale-95">
+                            Відправити звіт
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Стрічка звітів -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Стрічка звітів</h3>
+                        <span id="reports-count-label" class="text-xs font-mono text-slate-500">0 записів</span>
+                    </div>
+                    <div id="reports-list" class="space-y-3"></div>
+                </div>
+            </section>
+
+            <!-- ==================== ВКЛАДКА 3: СКЛАД ==================== -->
+            <section id="tab-roster" class="tab-content hidden space-y-4 animate-fade">
+                <div class="flex items-end justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-mono tracking-widest text-slate-500 uppercase">KRAKEN GROUP / ОСОБОВИЙ СКЛАД</p>
+                        <h2 class="text-2xl font-extrabold text-white mt-0.5">Склад організації</h2>
+                    </div>
+                    <button id="add-member-btn" onclick="openMemberModal()" class="px-3.5 py-2 rounded-xl bg-blueAccent hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blueAccent/25 transition active:scale-95 shrink-0">
+                        + Додати учасника
+                    </button>
+                </div>
+
+                <!-- Пошук та фільтри -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-6 relative">
+                        <input type="text" id="roster-search" oninput="renderRoster()" placeholder="Пошук за ніком або жетоном..."
+                            class="w-full bg-bgCard border border-slate-700/80 rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent transition">
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <select id="roster-filter-division" onchange="renderRoster()" class="sm:col-span-3 bg-bgCard border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                        <option value="all">Усі підрозділи</option>
+                        <option value="Керівництво">Керівництво</option>
+                        <option value="Tactical Security">Tactical Security</option>
+                        <option value="Legal Division">Legal Division</option>
+                        <option value="Академія">Академія</option>
+                    </select>
+                    <select id="roster-filter-status" onchange="renderRoster()" class="sm:col-span-3 bg-bgCard border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                        <option value="all">Усі статуси</option>
+                        <option value="Активний">Активний</option>
+                        <option value="На завданні">На завданні</option>
+                        <option value="Офлайн">Офлайн</option>
+                    </select>
+                </div>
+
+                <!-- Список учасників -->
+                <div id="roster-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- ==================== ВКЛАДКА 4: СТАТУТ ==================== -->
+            <section id="tab-charter" class="tab-content hidden space-y-4 animate-fade">
+                <div class="flex items-end justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-mono tracking-widest text-slate-500 uppercase">KRAKEN GROUP / БАЗА ЗНАНЬ</p>
+                        <h2 class="text-2xl font-extrabold text-white mt-0.5">Статут та регламент</h2>
+                    </div>
+                    <button id="add-rule-btn" onclick="openRuleModal()" class="px-3.5 py-2 rounded-xl bg-blueAccent hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blueAccent/25 transition active:scale-95 shrink-0">
+                        + Додати розділ
+                    </button>
+                </div>
+
+                <div id="charter-list" class="space-y-2.5"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО: НАЛАШТУВАННЯ ==================== -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-card rounded-2xl p-6 border border-slate-700 shadow-2xl max-h-[90vh] overflow-y-auto animate-fade">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-white">Налаштування</h3>
+                <button onclick="closeModal('settings-modal')" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+            <form id="settings-form" class="space-y-4">
+                <!-- Особистий профіль -->
+                <div class="space-y-3 pb-3 border-b border-slate-800">
+                    <p class="text-[11px] font-mono uppercase tracking-widest text-blue-300">Ваш профіль</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Нікнейм</label>
+                            <input type="text" id="set-nick" required class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Жетон</label>
+                            <input type="text" id="set-badge" required class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white focus:border-blueAccent focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Звання</label>
+                            <select id="set-rank" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                                <option value="Директор">Директор</option>
+                                <option value="Заступник">Заступник</option>
+                                <option value="Командир">Командир</option>
+                                <option value="Оперативник">Оперативник</option>
+                                <option value="Юрист">Юрист</option>
+                                <option value="Стажер">Стажер</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Підрозділ</label>
+                            <select id="set-division" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                                <option value="Керівництво">Керівництво</option>
+                                <option value="Tactical Security">Tactical Security</option>
+                                <option value="Legal Division">Legal Division</option>
+                                <option value="Академія">Академія</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Роль доступу</label>
+                        <select id="set-role" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                            <option value="Admin">Керівник (Admin)</option>
+                            <option value="Member">Співробітник (Member)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Спільні налаштування порталу -->
+                <div class="space-y-3">
+                    <p class="text-[11px] font-mono uppercase tracking-widest text-silverMuted">Спільні налаштування порталу</p>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Назва організації</label>
+                        <input type="text" id="set-family" required class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Підзаголовок порталу</label>
+                        <input type="text" id="set-subtitle" required class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">URL логотипу (за замовчуванням 1000033496.jpg)</label>
+                        <input type="text" id="set-logo" placeholder="1000033496.jpg" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-blueAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Discord Webhook URL (для звітів)</label>
+                        <input type="url" id="set-webhook" placeholder="https://discord.com/api/webhooks/..." class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-white placeholder-slate-500 focus:border-blueAccent focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('settings-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">Скасувати</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blueAccent text-white text-xs font-bold hover:bg-blue-500 transition">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО: ДОДАТИ / РЕДАГУВАТИ УЧАСНИКА ==================== -->
+    <div id="member-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-card rounded-2xl p-6 border border-slate-700 shadow-2xl animate-fade">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="member-modal-title" class="text-lg font-bold text-white">Новий співробітник</h3>
+                <button onclick="closeModal('member-modal')" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+            <form id="member-form" class="space-y-3.5">
+                <input type="hidden" id="mem-edit-id">
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Ігровий нікнейм</label>
+                    <input type="text" id="mem-nick" required placeholder="Maksym Volkov" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Звання</label>
+                        <select id="mem-rank" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                            <option value="Директор">Директор</option>
+                            <option value="Заступник">Заступник</option>
+                            <option value="Командир">Командир</option>
+                            <option value="Оперативник" selected>Оперативник</option>
+                            <option value="Юрист">Юрист</option>
+                            <option value="Стажер">Стажер</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Підрозділ</label>
+                        <select id="mem-division" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                            <option value="Керівництво">Керівництво</option>
+                            <option value="Tactical Security" selected>Tactical Security</option>
+                            <option value="Legal Division">Legal Division</option>
+                            <option value="Академія">Академія</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Жетон</label>
+                        <input type="text" id="mem-badge" required placeholder="14820" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono text-white focus:border-blueAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Роль</label>
+                        <select id="mem-role" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                            <option value="Member">Співробітник</option>
+                            <option value="Admin">Керівник (Admin)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('member-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">Скасувати</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blueAccent text-white text-xs font-bold hover:bg-blue-500 transition">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО: ДОДАТИ / РЕДАГУВАТИ РОЗДІЛ СТАТУТУ ==================== -->
+    <div id="rule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-card rounded-2xl p-6 border border-slate-700 shadow-2xl animate-fade">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="rule-modal-title" class="text-lg font-bold text-white">Новий розділ статуту</h3>
+                <button onclick="closeModal('rule-modal')" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+            <form id="rule-form" class="space-y-3.5">
+                <input type="hidden" id="rule-edit-id">
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Назва розділу</label>
+                    <input type="text" id="rule-title" required placeholder="Наприклад: 4. Регламент охорони" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-blueAccent focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Пункти правил (кожен з нового рядка)</label>
+                    <textarea id="rule-content" rows="4" required placeholder="Дотримуватися протоколів безпеки&#10;Фіксувати всі операції у звітах" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-blueAccent focus:outline-none resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('rule-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">Скасувати</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blueAccent text-white text-xs font-bold hover:bg-blue-500 transition">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО: ДОДАТИ РОЗДІЛ СТАТУТУ ==================== -->
+    <div id="rule-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-card rounded-2xl p-6 border border-slate-700 shadow-2xl animate-fade">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-white">Новий розділ статуту</h3>
+                <button onclick="closeModal('rule-modal')" class="text-slate-400 hover:text-white p-1">✕</button>
+            </div>
+            <form id="rule-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Назва розділу</label>
+                    <input type="text" id="rule-title" required placeholder="Наприклад: 4. Правила автопарку" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Пункти правил (кожен з нового рядка)</label>
+                    <textarea id="rule-content" rows="4" required placeholder="Поважайте кожного учасника сім'ї&#10;Заправляйте транспорт після використання" class="w-full bg-bgMain border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:border-gold focus:outline-none resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('rule-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">Скасувати</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blueAccent text-white text-xs font-bold hover:bg-blue-500 transition">Додати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНЕ ВІКНО ПІДТВЕРДЖЕННЯ ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-sm glass-card rounded-2xl p-6 border border-rose-500/30 shadow-2xl animate-fade">
+            <h3 class="text-base font-bold text-white mb-2">Підтвердження дії</h3>
+            <p id="confirm-message" class="text-sm text-slate-300 mb-5">Ви впевнені?</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('confirm-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold hover:bg-slate-700 transition">Скасувати</button>
+                <button id="confirm-yes-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">Видалити</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== СПОВІЩЕННЯ (TOAST) ==================== -->
+    <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc,
+            onSnapshot, collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const DEFAULT_LOGO_URL = '1000033496.jpg';
+
+        // Вставляємо логотип Kraken Group у всі слоти
+        function renderEmblems(logoUrl) {
+            const src = (logoUrl && logoUrl.trim()) ? logoUrl.trim() : DEFAULT_LOGO_URL;
+            document.querySelectorAll('.emblem-slot').forEach(el => {
+                el.innerHTML = `<img src="${escapeHtml(src)}" alt="Kraken Group" onerror="this.onerror=null;this.src='https://placehold.co/128x128/0F1624/E2E8F0?text=KG';">`;
+            });
+        }
+
+        // Ініціалізація Firebase
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Посилання на публічні колекції (RULE 1: /artifacts/{appId}/public/data/{collectionName})
+        const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portal');
+        const membersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'members');
+        const reportsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'reports');
+        const charterColRef = collection(db, 'artifacts', appId, 'public', 'data', 'charter');
+
+        // Стан додатку в пам'яті
+        let currentUser = null;
+        let myProfile = null;
+        let portalSettings = {
+            familyName: 'Kraken Group',
+            subtitle: 'LEGAL & TACTICAL SECURITY • ЄІС Службовий портал',
+            logoUrl: DEFAULT_LOGO_URL,
+            webhookUrl: ''
+        };
+        let membersList = [];
+        let reportsList = [];
+        let charterList = [];
+        let charterSeeded = false;
+        let pendingConfirmAction = null;
+
+        renderEmblems(DEFAULT_LOGO_URL);
+
+        // ==================== ЗАПУСК ТА АВТОРИЗАЦІЯ (RULE 3) ====================
+        async function bootstrap() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                startRealtimeListeners();
+            } catch (err) {
+                console.error('Auth error:', err);
+                showToast('Помилка підключення до сервера авторизації', 'warning');
+                document.getElementById('loading-screen').classList.add('hidden');
+            }
+        }
+
+        // ==================== ПІДПИСКИ REALTIME (RULE 2: без складних запитів) ====================
+        function startRealtimeListeners() {
+            if (!currentUser) return;
+
+            // 1. Спільні налаштування порталу
+            onSnapshot(settingsDocRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    portalSettings = {
+                        ...portalSettings,
+                        ...data,
+                        logoUrl: data.logoUrl || DEFAULT_LOGO_URL
+                    };
+                } else {
+                    setDoc(settingsDocRef, { ...portalSettings, updatedAt: Date.now() }).catch(() => {});
+                }
+                applySettingsToUI();
+            }, (err) => console.error('Settings snapshot error:', err));
+
+            // 2. Склад сім'ї (та профіль поточного користувача)
+            onSnapshot(membersColRef, (snap) => {
+                membersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                membersList.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+                const foundMe = membersList.find(m => m.id === currentUser.uid);
+                document.getElementById('loading-screen').classList.add('hidden');
+
+                if (foundMe) {
+                    myProfile = foundMe;
+                    document.getElementById('auth-screen').classList.add('hidden');
+                    document.getElementById('portal-app').classList.remove('hidden');
+                    applyProfileToUI();
+                } else {
+                    document.getElementById('portal-app').classList.add('hidden');
+                    document.getElementById('auth-screen').classList.remove('hidden');
+                }
+
+                renderRoster();
+                updateCounters();
+                renderReports();
+                renderCharter();
+            }, (err) => {
+                console.error('Members snapshot error:', err);
+                showToast('Не вдалося завантажити склад організації', 'warning');
+            });
+
+            // 3. Звіти
+            onSnapshot(reportsColRef, (snap) => {
+                reportsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                reportsList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderReports();
+                updateCounters();
+            }, (err) => {
+                console.error('Reports snapshot error:', err);
+                showToast('Не вдалося завантажити звіти', 'warning');
+            });
+
+            // 4. Статут
+            onSnapshot(charterColRef, (snap) => {
+                charterList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                if (charterList.length === 0 && !charterSeeded) {
+                    charterSeeded = true;
+                    seedDefaultCharter();
+                }
+                charterList.sort((a, b) => (a.order || 99) - (b.order || 99));
+                renderCharter();
+            }, (err) => console.error('Charter snapshot error:', err));
+        }
+
+        async function seedDefaultCharter() {
+            if (!currentUser) return;
+            const defaults = [
+                {
+                    title: "1. Загальні положення Kraken Group",
+                    order: 1,
+                    content: "Kraken Group (Legal & Tactical Security) діє на засадах дисципліни, конфіденційності та взаємної підтримки.\nЗаборонено розголошувати внутрішню інформацію, маршрути супроводу або дані клієнтів третім особам.\nКожен співробітник зобов'язаний дотримуватися субординації та кодексу честі організації."
+                },
+                {
+                    title: "2. Підрозділи та кар'єрне зростання",
+                    order: 2,
+                    content: "Tactical Security — силова охорона, супровід VIP-осіб, тактичні операції та захист об'єктів.\nLegal Division — юридичний супровід, переговори, оформлення контрактів та правовий захист.\nДля підвищення необхідно виконати норму контрактів та подати підтверджений звіт у вкладці «Звіти»."
+                },
+                {
+                    title: "3. Службовий дрескод та транспорт",
+                    order: 3,
+                    content: "Фірмові кольори Kraken Group: темно-синій, графітовий та сріблястий.\nПісля завершення завдання службовий транспорт повертається в гараж справним і заправленим мінімум на 50%.\nПід час виходу на службу обов'язково перемикайте статус у посвідченні на «Активний» або «На завданні»."
+                }
+            ];
+            for (const item of defaults) {
+                await addDoc(charterColRef, { ...item, createdAt: Date.now() }).catch(() => {});
+            }
+        }
+
+        // ==================== ОНОВЛЕННЯ UI ====================
+        function applySettingsToUI() {
+            document.title = `${portalSettings.familyName} • ${portalSettings.subtitle}`;
+            document.querySelectorAll('.family-name-text').forEach(el => el.textContent = portalSettings.familyName);
+            document.querySelectorAll('.subtitle-text').forEach(el => el.textContent = portalSettings.subtitle);
+            renderEmblems(portalSettings.logoUrl);
+
+            const whBadge = document.getElementById('webhook-status-badge');
+            if (portalSettings.webhookUrl && portalSettings.webhookUrl.startsWith('http')) {
+                whBadge.textContent = 'Discord Webhook: підключено ✓';
+                whBadge.className = 'text-[11px] font-mono text-emerald-400';
+            } else {
+                whBadge.textContent = 'Discord Webhook: не підключено';
+                whBadge.className = 'text-[11px] font-mono text-slate-400';
+            }
+        }
+
+        function applyProfileToUI() {
+            if (!myProfile) return;
+            const rawBadge = String(myProfile.badge || '').replace(/^#/, '');
+            document.getElementById('topbar-badge').textContent = `KG-${rawBadge}`;
+            document.getElementById('topbar-division-pill').textContent = myProfile.division;
+            document.getElementById('welcome-user-name').textContent = myProfile.nickname;
+            document.getElementById('welcome-rank').textContent = myProfile.rank;
+            document.getElementById('welcome-division').textContent = myProfile.division;
+
+            document.getElementById('idcard-user-name').textContent = myProfile.nickname;
+            document.getElementById('idcard-rank').textContent = myProfile.rank;
+            document.getElementById('idcard-division').textContent = myProfile.division;
+            document.getElementById('idcard-badge').textContent = `#${rawBadge}`;
+
+            const isAdmin = myProfile.role === 'Admin';
+            const rolePill = document.getElementById('idcard-role-pill');
+            if (isAdmin) {
+                rolePill.textContent = 'ADMIN';
+                rolePill.className = 'px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase bg-blueAccent/20 border border-blueAccent/45 text-blue-200';
+            } else {
+                rolePill.textContent = 'MEMBER';
+                rolePill.className = 'px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold uppercase bg-slate-700/40 border border-slate-600/50 text-slate-300';
+            }
+
+            // Показуємо кнопки додавання лише для Admin
+            document.getElementById('add-member-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('add-rule-btn').classList.toggle('hidden', !isAdmin);
+
+            const dot = document.getElementById('idcard-status-dot');
+            const text = document.getElementById('idcard-status-text');
+            if (myProfile.status === 'На завданні') {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]';
+                text.className = 'font-semibold text-amber-400 text-xs sm:text-sm';
+                text.textContent = 'На завданні';
+            } else if (myProfile.status === 'Офлайн') {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+                text.className = 'font-semibold text-slate-400 text-xs sm:text-sm';
+                text.textContent = 'Офлайн';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+                text.className = 'font-semibold text-emerald-400 text-xs sm:text-sm';
+                text.textContent = 'Активний';
+            }
+        }
+
+        function updateCounters() {
+            const totalMembers = membersList.length;
+            const activeMembers = membersList.filter(m => m.status === 'Активний' || m.status === 'На завданні').length;
+            const pendingReports = reportsList.filter(r => r.status === 'На розгляді').length;
+
+            document.getElementById('stat-total-members').textContent = totalMembers;
+            document.getElementById('stat-active-members').textContent = activeMembers;
+            document.getElementById('stat-total-reports').textContent = reportsList.length;
+
+            const navBadge = document.getElementById('nav-pending-badge');
+            if (pendingReports > 0) {
+                navBadge.textContent = pendingReports;
+                navBadge.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+            }
+        }
+
+        // ==================== ВХІД / ЗБЕРЕЖЕННЯ ПРОФІЛЮ ====================
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const btn = document.getElementById('auth-submit-btn');
+            btn.disabled = true;
+            btn.textContent = 'Збереження...';
+
+            const profileData = {
+                uid: currentUser.uid,
+                nickname: document.getElementById('auth-nick').value.trim(),
+                rank: document.getElementById('auth-rank').value,
+                division: document.getElementById('auth-division').value,
+                badge: document.getElementById('auth-badge').value.trim().replace(/^#/, ''),
+                role: document.getElementById('auth-role').value,
+                status: myProfile?.status || 'Активний',
+                createdAt: myProfile?.createdAt || Date.now()
+            };
+
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', currentUser.uid), profileData);
+                showToast(`Ласкаво просимо, ${profileData.nickname}!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Помилка збереження профілю', 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Увійти в особистий кабінет';
+            }
+        });
+
+        window.openAuthSwitch = function () {
+            if (myProfile) {
+                document.getElementById('auth-nick').value = myProfile.nickname;
+                document.getElementById('auth-rank').value = myProfile.rank;
+                document.getElementById('auth-division').value = myProfile.division;
+                document.getElementById('auth-badge').value = myProfile.badge;
+                document.getElementById('auth-role').value = myProfile.role;
+            }
+            document.getElementById('auth-screen').classList.remove('hidden');
+        };
+
+        window.toggleMyStatus = async function () {
+            if (!currentUser || !myProfile) return;
+            const order = ['Активний', 'На завданні', 'Офлайн'];
+            const currentIdx = order.indexOf(myProfile.status || 'Активний');
+            const nextStatus = order[(currentIdx + 1) % order.length];
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', currentUser.uid), {
+                    status: nextStatus
+                });
+                showToast(`Статус змінено на «${nextStatus}»`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Не вдалося оновити статус', 'warning');
+            }
+        };
+
+        // ==================== ЗВІТИ (LIVE + DISCORD WEBHOOK) ====================
+        document.getElementById('report-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser || !myProfile) return;
+
+            const type = document.getElementById('report-type').value;
+            const title = document.getElementById('report-title').value.trim();
+            const description = document.getElementById('report-desc').value.trim();
+            const proofUrl = document.getElementById('report-proof').value.trim();
+            const btn = document.getElementById('report-submit-btn');
+
+            btn.disabled = true;
+            btn.textContent = 'Відправка...';
+
+            let sentToDiscord = false;
+            if (portalSettings.webhookUrl && portalSettings.webhookUrl.startsWith('http')) {
+                try {
+                    const res = await fetch(portalSettings.webhookUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            username: `ЄІС ${portalSettings.familyName}`,
+                            embeds: [{
+                                title: `📋 [${type}] ${title}`,
+                                color: 3899894,
+                                fields: [
+                                    { name: 'Співробітник', value: `${myProfile.nickname} (#${myProfile.badge})`, inline: true },
+                                    { name: 'Звання / Підрозділ', value: `${myProfile.rank} • ${myProfile.division}`, inline: true },
+                                    { name: 'Опис', value: description },
+                                    ...(proofUrl ? [{ name: 'Докази', value: proofUrl }] : [])
+                                ],
+                                footer: { text: portalSettings.subtitle },
+                                timestamp: new Date().toISOString()
+                            }]
+                        })
+                    });
+                    if (res.ok) sentToDiscord = true;
+                } catch (err) {
+                    console.warn('Webhook error:', err);
+                }
+            }
+
+            try {
+                await addDoc(reportsColRef, {
+                    type,
+                    title,
+                    description,
+                    proofUrl,
+                    authorUid: currentUser.uid,
+                    authorName: myProfile.nickname,
+                    authorRank: myProfile.rank,
+                    authorDivision: myProfile.division,
+                    authorBadge: myProfile.badge,
+                    status: 'На розгляді',
+                    sentToDiscord,
+                    createdAt: Date.now()
+                });
+                document.getElementById('report-form').reset();
+                showToast(sentToDiscord ? 'Звіт збережено та відправлено в Discord!' : 'Звіт успішно подано!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Помилка при відправці звіту', 'warning');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Відправити звіт';
+            }
+        });
+
+        function renderReports() {
+            const container = document.getElementById('reports-list');
+            document.getElementById('reports-count-label').textContent = `${reportsList.length} записів`;
+
+            if (reportsList.length === 0) {
+                container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-500">Звітів поки немає. Подайте перший звіт вище!</div>`;
+                return;
+            }
+
+            const isAdmin = myProfile?.role === 'Admin';
+
+            container.innerHTML = reportsList.map(r => {
+                const statusStyles = {
+                    'На розгляді': 'bg-amber-500/15 border-amber-500/35 text-amber-300',
+                    'Схвалено': 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300',
+                    'Відхилено': 'bg-rose-500/15 border-rose-500/35 text-rose-300'
+                }[r.status] || 'bg-slate-700/40 border-slate-600 text-slate-300';
+
+                const dateStr = r.createdAt
+                    ? new Date(r.createdAt).toLocaleString('uk-UA', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+                    : '';
+
+                const canDelete = isAdmin || (currentUser && r.authorUid === currentUser.uid);
+
+                return `
+                    <div class="glass-card rounded-2xl p-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg bg-blueAccent/15 border border-blueAccent/30 text-blue-300 text-[11px] font-semibold">${escapeHtml(r.type)}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-semibold ${statusStyles}">${escapeHtml(r.status)}</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-slate-500">${dateStr}</span>
+                        </div>
+
+                        <div>
+                            <h4 class="font-bold text-sm text-white">${escapeHtml(r.title)}</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">${escapeHtml(r.description)}</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
+                            <div>
+                                <strong class="text-slate-200">${escapeHtml(r.authorName)}</strong>
+                                <span class="text-slate-500">(${escapeHtml(r.authorRank)} • #${escapeHtml(r.authorBadge)})</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                ${r.proofUrl ? `<a href="${escapeHtml(r.proofUrl)}" target="_blank" rel="noopener" class="text-blue-300 hover:underline font-semibold">Докази ↗</a>` : ''}
+                                ${r.sentToDiscord ? `<span class="text-emerald-400 font-mono">Discord ✓</span>` : ''}
+                            </div>
+                        </div>
+
+                        ${(isAdmin || canDelete) ? `
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                ${isAdmin && r.status !== 'Схвалено' ? `
+                                    <button onclick="updateReportStatus('${r.id}', 'Схвалено')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-semibold transition active:scale-95">
+                                        ✓ Схвалити
+                                    </button>
+                                ` : ''}
+                                ${isAdmin && r.status !== 'Відхилено' ? `
+                                    <button onclick="updateReportStatus('${r.id}', 'Відхилено')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-semibold transition active:scale-95">
+                                        ✕ Відхилити
+                                    </button>
+                                ` : ''}
+                                ${canDelete ? `
+                                    <button onclick="confirmDeleteReport('${r.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition active:scale-95 ml-auto">
+                                        Видалити
+                                    </button>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.updateReportStatus = async function (reportId, newStatus) {
+            if (!currentUser) return;
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reports', reportId), { status: newStatus });
+                showToast(`Статус звіту оновлено: ${newStatus}`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Не вдалося оновити статус звіту', 'warning');
+            }
+        };
+
+        window.confirmDeleteReport = function (reportId) {
+            openConfirmModal('Видалити цей звіт назавжди?', async () => {
+                if (!currentUser) return;
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reports', reportId));
+                showToast('Звіт видалено', 'info');
+            });
+        };
+
+        // ==================== СКЛАД СІМ'Ї (LIVE) ====================
+        window.renderRoster = function () {
+            const query = document.getElementById('roster-search').value.toLowerCase().trim();
+            const divFilter = document.getElementById('roster-filter-division').value;
+            const statusFilter = document.getElementById('roster-filter-status').value;
+            const container = document.getElementById('roster-list');
+
+            const filtered = membersList.filter(m => {
+                const matchText = (m.nickname || '').toLowerCase().includes(query) || String(m.badge || '').toLowerCase().includes(query);
+                const matchDiv = divFilter === 'all' || m.division === divFilter;
+                const matchStatus = statusFilter === 'all' || (m.status || 'Активний') === statusFilter;
+                return matchText && matchDiv && matchStatus;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-500">Співробітників не знайдено</div>`;
+                return;
+            }
+
+            const isAdmin = myProfile?.role === 'Admin';
+
+            container.innerHTML = filtered.map(m => {
+                const statusVal = m.status || 'Активний';
+                const dotColor = statusVal === 'На завданні'
+                    ? 'bg-amber-400'
+                    : statusVal === 'Офлайн'
+                        ? 'bg-slate-500'
+                        : 'bg-emerald-400';
+                const badgeText = String(m.badge || '').startsWith('#') ? m.badge : `#${m.badge}`;
+
+                return `
+                    <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="relative shrink-0">
+                                <div class="w-10 h-10 rounded-xl bg-bgElevated border border-slate-700 flex items-center justify-center font-bold text-sm text-silver">
+                                    ${escapeHtml((m.nickname || '??').slice(0, 2).toUpperCase())}
+                                </div>
+                                <span title="${escapeHtml(statusVal)}" class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-bgCard ${dotColor}"></span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <p class="font-bold text-sm text-white truncate">${escapeHtml(m.nickname)}</p>
+                                    ${m.role === 'Admin' ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blueAccent/20 text-blue-300 uppercase">Admin</span>` : ''}
+                                </div>
+                                <p class="text-xs text-slate-400 truncate">${escapeHtml(m.rank)} • ${escapeHtml(m.division)} • <span class="text-slate-300">${escapeHtml(statusVal)}</span></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-mono text-xs font-semibold text-blue-200 bg-blueAccent/10 border border-blueAccent/25 px-2 py-1 rounded-lg">${escapeHtml(badgeText)}</span>
+                            ${isAdmin ? `
+                                <button onclick="openMemberModal('${m.id}')" title="Редагувати" class="p-1.5 rounded-lg bg-slate-800 hover:bg-blueAccent/25 text-slate-300 hover:text-blue-300 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </button>
+                                ${m.id !== currentUser?.uid ? `
+                                    <button onclick="confirmDeleteMember('${m.id}', '${escapeHtml(m.nickname)}')" title="Видалити" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/25 text-slate-300 hover:text-rose-300 transition">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                ` : ''}
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.openMemberModal = function (memberId = null) {
+            const titleEl = document.getElementById('member-modal-title');
+            const form = document.getElementById('member-form');
+            form.reset();
+            document.getElementById('mem-edit-id').value = memberId || '';
+
+            if (memberId) {
+                const m = membersList.find(x => x.id === memberId);
+                if (m) {
+                    titleEl.textContent = 'Редагувати учасника';
+                    document.getElementById('mem-nick').value = m.nickname;
+                    document.getElementById('mem-rank').value = m.rank;
+                    document.getElementById('mem-division').value = m.division;
+                    document.getElementById('mem-badge').value = m.badge;
+                    document.getElementById('mem-role').value = m.role || 'Member';
+                }
+            } else {
+                titleEl.textContent = 'Новий учасник сім\'ї';
+            }
+            document.getElementById('member-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('member-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const editId = document.getElementById('mem-edit-id').value;
+            const data = {
+                nickname: document.getElementById('mem-nick').value.trim(),
+                rank: document.getElementById('mem-rank').value,
+                division: document.getElementById('mem-division').value,
+                badge: document.getElementById('mem-badge').value.trim().replace(/^#/, ''),
+                role: document.getElementById('mem-role').value
+            };
+
+            try {
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', editId), data);
+                    showToast(`Дані учасника ${data.nickname} оновлено`, 'success');
+                } else {
+                    await addDoc(membersColRef, { ...data, status: 'Активний', createdAt: Date.now() });
+                    showToast(`Учасника ${data.nickname} додано до складу!`, 'success');
+                }
+                closeModal('member-modal');
+            } catch (err) {
+                console.error(err);
+                showToast('Помилка збереження учасника', 'warning');
+            }
+        });
+
+        window.confirmDeleteMember = function (memberId, nickname) {
+            openConfirmModal(`Видалити учасника ${nickname} зі складу сім'ї?`, async () => {
+                if (!currentUser) return;
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', memberId));
+                showToast(`Учасника ${nickname} видалено`, 'info');
+            });
+        };
+
+        // ==================== СТАТУТ (LIVE) ====================
+        function renderCharter() {
+            const container = document.getElementById('charter-list');
+            if (charterList.length === 0) {
+                container.innerHTML = `<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-500">Завантаження статуту...</div>`;
+                return;
+            }
+
+            const dotColors = ['bg-blueAccent', 'bg-silver', 'bg-indigoAccent', 'bg-emerald-400'];
+            const isAdmin = myProfile?.role === 'Admin';
+
+            container.innerHTML = charterList.map((item, idx) => {
+                const lines = (item.content || '').split('\n').filter(l => l.trim());
+                const dot = dotColors[idx % dotColors.length];
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden">
+                        <div class="flex items-center justify-between pr-3">
+                            <button onclick="toggleAccordion(this)" class="flex-1 px-5 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+                                <span class="font-bold text-sm text-white flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full ${dot}"></span>
+                                    ${escapeHtml(item.title)}
+                                </span>
+                                <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            </button>
+                            ${isAdmin ? `
+                                <button onclick="openRuleModal('${item.id}')" title="Редагувати розділ" class="p-1.5 rounded-lg bg-slate-800 hover:bg-blueAccent/25 text-slate-300 hover:text-blue-300 transition shrink-0">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                </button>
+                            ` : ''}
+                        </div>
+                        <div class="accordion-body hidden px-5 pb-4 text-xs sm:text-sm text-slate-300 space-y-2 border-t border-slate-800/80 pt-3">
+                            ${lines.map(l => `<p>• ${escapeHtml(l)}</p>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.openRuleModal = function (ruleId = null) {
+            document.getElementById('rule-form').reset();
+            document.getElementById('rule-edit-id').value = ruleId || '';
+            const titleEl = document.getElementById('rule-modal-title');
+            if (ruleId) {
+                const item = charterList.find(x => x.id === ruleId);
+                if (item) {
+                    titleEl.textContent = 'Редагувати розділ статуту';
+                    document.getElementById('rule-title').value = item.title;
+                    document.getElementById('rule-content').value = item.content;
+                }
+            } else {
+                titleEl.textContent = 'Новий розділ статуту';
+            }
+            document.getElementById('rule-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('rule-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+            const editId = document.getElementById('rule-edit-id').value;
+            const title = document.getElementById('rule-title').value.trim();
+            const content = document.getElementById('rule-content').value.trim();
+            try {
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'charter', editId), { title, content });
+                    showToast('Розділ статуту оновлено!', 'success');
+                } else {
+                    await addDoc(charterColRef, {
+                        title,
+                        content,
+                        order: charterList.length + 1,
+                        createdAt: Date.now()
+                    });
+                    showToast('Новий розділ статуту додано!', 'success');
+                }
+                closeModal('rule-modal');
+            } catch (err) {
+                console.error(err);
+                showToast('Не вдалося зберегти розділ', 'warning');
+            }
+        });
+
+        // ==================== НАЛАШТУВАННЯ ====================
+        window.openSettingsModal = function () {
+            if (myProfile) {
+                document.getElementById('set-nick').value = myProfile.nickname;
+                document.getElementById('set-badge').value = myProfile.badge;
+                document.getElementById('set-rank').value = myProfile.rank;
+                document.getElementById('set-division').value = myProfile.division;
+                document.getElementById('set-role').value = myProfile.role;
+            }
+            document.getElementById('set-family').value = portalSettings.familyName;
+            document.getElementById('set-subtitle').value = portalSettings.subtitle;
+            document.getElementById('set-logo').value = portalSettings.logoUrl || DEFAULT_LOGO_URL;
+            document.getElementById('set-webhook').value = portalSettings.webhookUrl || '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        };
+
+        document.getElementById('settings-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const updatedProfile = {
+                nickname: document.getElementById('set-nick').value.trim(),
+                badge: document.getElementById('set-badge').value.trim().replace(/^#/, ''),
+                rank: document.getElementById('set-rank').value,
+                division: document.getElementById('set-division').value,
+                role: document.getElementById('set-role').value
+            };
+
+            const updatedSettings = {
+                familyName: document.getElementById('set-family').value.trim() || 'Kraken Group',
+                subtitle: document.getElementById('set-subtitle').value.trim() || 'LEGAL & TACTICAL SECURITY • ЄІС Службовий портал',
+                logoUrl: document.getElementById('set-logo').value.trim() || DEFAULT_LOGO_URL,
+                webhookUrl: document.getElementById('set-webhook').value.trim(),
+                updatedAt: Date.now()
+            };
+
+            try {
+                await Promise.all([
+                    updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'members', currentUser.uid), updatedProfile),
+                    setDoc(settingsDocRef, updatedSettings)
+                ]);
+                closeModal('settings-modal');
+                showToast('Налаштування збережено та синхронізовано!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Помилка збереження налаштувань', 'warning');
+            }
+        });
+
+        // ==================== ДОПОМІЖНІ ФУНКЦІЇ ====================
+        window.switchTab = function (tabName) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+        };
+
+        window.toggleAccordion = function (btn) {
+            const card = btn.closest('.glass-card');
+            const body = card.querySelector('.accordion-body');
+            const icon = btn.querySelector('svg');
+            const isHidden = body.classList.contains('hidden');
+            body.classList.toggle('hidden');
+            icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        };
+
+        window.closeModal = function (id) {
+            document.getElementById(id).classList.add('hidden');
+        };
+
+        function openConfirmModal(message, onConfirm) {
+            document.getElementById('confirm-message').textContent = message;
+            pendingConfirmAction = onConfirm;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        document.getElementById('confirm-yes-btn').addEventListener('click', async () => {
+            if (pendingConfirmAction) {
+                try { await pendingConfirmAction(); } catch (e) { console.error(e); }
+                pendingConfirmAction = null;
+            }
+            closeModal('confirm-modal');
+        });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'border-emerald-500/40 bg-emerald-950/90 text-emerald-200',
+                warning: 'border-amber-500/40 bg-amber-950/90 text-amber-200',
+                info: 'border-blueAccent/40 bg-bgElevated/95 text-slate-200'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium shadow-xl backdrop-blur-md animate-fade ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function updateClockAndDate() {
+            const now = new Date();
+            document.getElementById('live-clock').textContent = now.toLocaleTimeString('uk-UA', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+            document.getElementById('live-date').textContent = now.toLocaleDateString('uk-UA', {
+                weekday: 'long', day: 'numeric', month: 'long'
+            });
+        }
+
+        updateClockAndDate();
+        setInterval(updateClockAndDate, 1000);
+        bootstrap();
+    </script>
+</body>
+</html>
